@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الباشمهندس يوسف حسن - كورسات تقنية مجانية</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap logo-icon"></i>
+                <div>
+                    <h1>منصة <span class="highlight">يوسف حسن</span></h1>
+                    <p class="tagline">لتطوير المهارات التقنية</p>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#courses" class="nav-link">الكورسات</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#instructors" class="nav-link">المدربون</a>
+                <a href="#contact" class="nav-link">اتصل بنا</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="loginBtn">تسجيل الدخول</button>
+                <button class="btn btn-primary" id="registerBtn">انضم مجاناً</button>
+                <a href="admin-login.html" class="admin-access" title="دخول المسؤول">
+                    <i class="fas fa-user-shield"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">طور مهاراتك التقنية مع <span class="highlight">أفضل الكورسات</span></h1>
+                <p class="hero-subtitle">منصة عربية متكاملة تقدم كورسات في البرمجة، التصميم، التسويق الإلكتروني والمزيد بمستويات مختلفة تناسب جميع المتعلمين</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg">استكشاف الكورسات</button>
+                    <button class="btn btn-outline btn-lg">كيفية العمل</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>1,250+</h3>
+                        <p>متعلم نشط</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50+</h3>
+                        <p>كورس متاح</p>
+                    </div>
+                    <div class="stat">
+                        <h3>25+</h3>
+                        <p>مدرب معتمد</p>
+                    </div>
+                    <div class="stat">
+                        <h3>98%</h3>
+                        <p>رضى المتعلمين</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-cards">
+                    <div class="card card-1">
+                        <i class="fas fa-code"></i>
+                        <h4>تطوير الويب</h4>
+                    </div>
+                    <div class="card card-2">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>تطبيقات الموبايل</h4>
+                    </div>
+                    <div class="card card-3">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>تحليل البيانات</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الكورسات -->
+    <section class="courses-section" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>الكورسات الأكثر مشاهدة</h2>
+                <p>اختر من بين مجموعة واسعة من الكورسات المصممة خصيصاً لتطوير مهاراتك</p>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- كورس 1 -->
+                <div class="course-card featured">
+                    <div class="course-badge">الأكثر طلباً</div>
+                    <div class="course-image">
+                        <div class="image-placeholder web-dev">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">برمجة وتطوير</div>
+                        <h3 class="course-title">تطوير الويب المتكامل</h3>
+                        <p class="course-description">تعلم تطوير مواقع ويب كاملة من الصفر باستخدام أحدث التقنيات</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 64 ساعة</span>
+                            <span><i class="fas fa-user-graduate"></i> متقدم</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">م</div>
+                            <span>مدرب مجهول</span>
+                        </div>
+                        <div class="course-footer">
+                            <button class="btn btn-primary btn-block">ابدأ التعلم مجاناً</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كورس 2 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <div class="image-placeholder mobile-dev">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">تطبيقات الموبايل</div>
+                        <h3 class="course-title">تطوير تطبيقات Android & iOS</h3>
+                        <p class="course-description">أنشئ تطبيقات احترافية تعمل على جميع المنصات</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 48 ساعة</span>
+                            <span><i class="fas fa-user-graduate"></i> متوسط</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">م</div>
+                            <span>مدرب مجهول</span>
+                        </div>
+                        <div class="course-footer">
+                            <button class="btn btn-primary btn-block">ابدأ التعلم مجاناً</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كورس 3 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <div class="image-placeholder data-science">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-category">علم البيانات</div>
+                        <h3 class="course-title">تحليل البيانات باستخدام Python</h3>
+                        <p class="course-description">تعلم تحليل وتصور البيانات لاتخاذ قرارات أفضل</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 56 ساعة</span>
+                            <span><i class="fas fa-user-graduate"></i> مبتدئ</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">م</div>
+                            <span>مدرب مجهول</span>
+                        </div>
+                        <div class="course-footer">
+                            <button class="btn btn-primary btn-block">ابدأ التعلم مجاناً</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="btn btn-outline btn-lg">عرض جميع الكورسات</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>لماذا تختار منصتنا؟</h2>
+                <p>نقدم تجربة تعلم فريدة مصممة لتحقيق أقصى استفادة</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>محتوى عملي</h3>
+                    <p>كورسات عملية تركز على التطبيق المباشر وبناء مشاريع حقيقية</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>مدربون متميزون</h3>
+                    <p>مدربون محترفون يقدمون محتوى عالي الجودة مع الحفاظ على الخصوصية</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>شهادات معتمدة</h3>
+                    <p>احصل على شهادات معتمدة عند إكمال الكورسات لتعزيز سيرتك الذاتية</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>مجتمع تفاعلي</h3>
+                    <p>انضم إلى مجتمع من المتعلمين واناقش الأفكار واستفسر عن الدروس</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المدربين -->
+    <section class="instructors-section" id="instructors">
+        <div class="container">
+            <div class="section-header">
+                <h2>مدربونا المتميزون</h2>
+                <p>فريق من المحترفين ذوي الخبرة الطويلة في مجال التدريب التقني</p>
+            </div>
+            
+            <div class="instructors-grid">
+                <div class="instructor-card">
+                    <div class="instructor-avatar large">
+                        <span>م 1</span>
+                    </div>
+                    <h3>مدرب مجهول 1</h3>
+                    <p class="instructor-specialty">تطوير الويب والتطبيقات</p>
+                    <div class="instructor-stats">
+                        <span>12 كورس</span>
+                        <span>•</span>
+                        <span>2,450 متعلم</span>
+                    </div>
+                    <div class="instructor-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>4.8</span>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-avatar large">
+                        <span>م 2</span>
+                    </div>
+                    <h3>مدرب مجهول 2</h3>
+                    <p class="instructor-specialty">علم البيانات والذكاء الاصطناعي</p>
+                    <div class="instructor-stats">
+                        <span>8 كورسات</span>
+                        <span>•</span>
+                        <span>1,850 متعلم</span>
+                    </div>
+                    <div class="instructor-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>5.0</span>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-avatar large">
+                        <span>م 3</span>
+                    </div>
+                    <h3>مدرب مجهول 3</h3>
+                    <p class="instructor-specialty">الأمن السيبراني والشبكات</p>
+                    <div class="instructor-stats">
+                        <span>6 كورسات</span>
+                        <span>•</span>
+                        <span>1,200 متعلم</span>
+                    </div>
+                    <div class="instructor-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>5.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h3>منصة يوسف حسن</h3>
+                            <p>لتطوير المهارات التقنية</p>
+                        </div>
+                    </div>
+                    <p class="footer-about">منصة عربية رائدة في تقديم الكورسات التقنية عالية الجودة للمتعلمين العرب</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>الكورسات</h4>
+                    <ul>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الموبايل</a></li>
+                        <li><a href="#">علم البيانات</a></li>
+                        <li><a href="#">الأمن السيبراني</a></li>
+                        <li><a href="#">التسويق الرقمي</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#">عن المنصة</a></li>
+                        <li><a href="#">المدربون</a></li>
+                        <li><a href="#">الشهادات</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>اتصل بنا</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> support@youssef-platform.com</p>
+                        <p><i class="fas fa-phone"></i> +20 123 456 7890</p>
+                        <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 منصة الباشمهندس يوسف حسن. جميع الحقوق محفوظة.</p>
+                <div class="footer-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تسجيل الدخول</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+                </form>
+                <p class="text-center">ليس لديك حساب؟ <a href="#" id="showRegister">سجل الآن</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة التسجيل -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>انشاء حساب جديد</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" placeholder="كلمة مرور قوية" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور</label>
+                        <input type="password" placeholder="أعد إدخال كلمة المرور" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+                </form>
+                <p class="text-center">لديك حساب بالفعل؟ <a href="#" id="showLogin">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

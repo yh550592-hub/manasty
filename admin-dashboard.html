@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المسؤول - نظام إدارة المنصة</title>
+    <link rel="stylesheet" href="styles/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- شريط التنقل العلوي -->
+    <nav class="admin-navbar">
+        <div class="container">
+            <div class="admin-nav-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="admin-brand">
+                    <i class="fas fa-user-shield logo-icon"></i>
+                    <div>
+                        <h1>لوحة التحكم <span class="highlight">المسؤول</span></h1>
+                        <p class="tagline">نظام إدارة المنصة المتكامل</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-nav-right">
+                <div class="admin-search">
+                    <input type="text" placeholder="بحث في النظام...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="admin-notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </button>
+                </div>
+                
+                <div class="admin-profile">
+                    <div class="profile-dropdown">
+                        <div class="profile-info">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                            <div class="profile-details">
+                                <span class="profile-name">المسؤول الرئيسي</span>
+                                <span class="profile-role">مدير النظام</span>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="#"><i class="fas fa-user"></i> الملف الشخصي</a>
+                            <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+                            <a href="#"><i class="fas fa-history"></i> سجل النشاطات</a>
+                            <div class="divider"></div>
+                            <a href="admin-login.html" class="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- التخطيط الرئيسي -->
+    <div class="admin-layout">
+        <!-- الشريط الجانبي -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-info">
+                        <h3>المسؤول الرئيسي</h3>
+                        <p>مدير النظام الكامل</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <!-- القسم الرئيسي -->
+                <div class="nav-section">
+                    <h4 class="section-title">الرئيسية</h4>
+                    <ul>
+                        <li>
+                            <a href="#" class="nav-link active" data-section="dashboard">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>لوحة التحكم</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span>الإحصائيات</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- قسم المحتوى -->
+                <div class="nav-section">
+                    <h4 class="section-title">إدارة المحتوى</h4>
+                    <ul>
+                        <li class="has-submenu">
+                            <a href="#" class="nav-link" data-section="videos">
+                                <i class="fas fa-video"></i>
+                                <span>الفيديوهات</span>
+                                <i class="fas fa-chevron-left submenu-toggle"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="#" data-subsection="upload-video"><i class="fas fa-upload"></i> رفع فيديو جديد</a></li>
+                                <li><a href="#" data-subsection="all-videos"><i class="fas fa-list"></i> جميع الفيديوهات</a></li>
+                                <li><a href="#" data-subsection="pending-videos"><i class="fas fa-clock"></i> في انتظار المراجعة</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="courses">
+                                <i class="fas fa-book"></i>
+                                <span>الكورسات</span>
+                                <span class="badge badge-warning">12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="categories">
+                                <i class="fas fa-tags"></i>
+                                <span>التصنيفات</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- قسم المستخدمين -->
+                <div class="nav-section">
+                    <h4 class="section-title">إدارة المستخدمين</h4>
+                    <ul>
+                        <li>
+                            <a href="#" class="nav-link" data-section="users">
+                                <i class="fas fa-users"></i>
+                                <span>المستخدمون</span>
+                                <span class="badge badge-primary">1,250</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="instructors">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>المدربون</span>
+                                <span class="badge badge-success">25</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="reviews">
+                                <i class="fas fa-star"></i>
+                                <span>التقييمات</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- قسم النظام -->
+                <div class="nav-section">
+                    <h4 class="section-title">النظام</h4>
+                    <ul>
+                        <li>
+                            <a href="#" class="nav-link" data-section="settings">
+                                <i class="fas fa-cogs"></i>
+                                <span>الإعدادات</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="security">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>الأمان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-section="backup">
+                                <i class="fas fa-database"></i>
+                                <span>النسخ الاحتياطي</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- روابط سريعة -->
+                <div class="sidebar-footer">
+                    <a href="../index.html" target="_blank" class="quick-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>عرض المنصة</span>
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>المساعدة</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="admin-main" id="adminMain">
+            <!-- لوحة التحكم الرئيسية -->
+            <section class="dashboard-section active" id="dashboardSection">
+                <div class="section-header">
+                    <h1>مرحباً، المسؤول!</h1>
+                    <p>نظرة عامة على أداء المنصة والأنشطة الحديثة</p>
+                </div>
+                
+                <!-- بطاقات الإحصائيات -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>1,842</h3>
+                            <p>مستخدم مسجل</p>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>15% زيادة هذا الشهر</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50, #388E3C);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>24</h3>
+                            <p>كورس نشط</p>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8% زيادة هذا الشهر</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>156</h3>
+                            <p>فيديو مرفوع</p>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12% زيادة هذا الشهر</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>25,340</h3>
+                            <p>إيرادات المنصة (ج.م)</p>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>22% زيادة هذا الشهر</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الرسوم البيانية والإحصائيات -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>نشاط المستخدمين</h3>
+                            <select class="chart-filter">
+                                <option>آخر 7 أيام</option>
+                                <option>آخر 30 يوم</option>
+                                <option>آخر 3 أشهر</option>
+                            </select>
+                        </div>
+                        <div class="chart-placeholder">
+                            <div class="chart-bars">
+                                <div class="bar" style="height: 70%;" title="الاثنين: 70%"></div>
+                                <div class="bar" style="height: 85%;" title="الثلاثاء: 85%"></div>
+                                <div class="bar" style="height: 60%;" title="الأربعاء: 60%"></div>
+                                <div class="bar" style="height: 90%;" title="الخميس: 90%"></div>
+                                <div class="bar" style="height: 75%;" title="الجمعة: 75%"></div>
+                                <div class="bar" style="height: 95%;" title="السبت: 95%"></div>
+                                <div class="bar" style="height: 80%;" title="الأحد: 80%"></div>
+                            </div>
+                            <div class="chart-labels">
+                                <span>الاثنين</span>
+                                <span>الثلاثاء</span>
+                                <span>الأربعاء</span>
+                                <span>الخميس</span>
+                                <span>الجمعة</span>
+                                <span>السبت</span>
+                                <span>الأحد</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>توزيع الكورسات</h3>
+                        </div>
+                        <div class="chart-placeholder pie-chart">
+                            <div class="pie-chart-visual">
+                                <div class="pie-segment" style="--percentage: 40; --color: #2196F3;" title="تطوير الويب: 40%"></div>
+                                <div class="pie-segment" style="--percentage: 25; --color: #4CAF50;" title="تطبيقات الموبايل: 25%"></div>
+                                <div class="pie-segment" style="--percentage: 20; --color: #FF9800;" title="علم البيانات: 20%"></div>
+                                <div class="pie-segment" style="--percentage: 15; --color: #9C27B0;" title="أخرى: 15%"></div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #2196F3;"></span>
+                                    <span>تطوير الويب</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #4CAF50;"></span>
+                                    <span>تطبيقات الموبايل</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #FF9800;"></span>
+                                    <span>علم البيانات</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #9C27B0;"></span>
+                                    <span>أخرى</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- النشاطات الحديثة -->
+                <div class="recent-activity">
+                    <div class="section-header">
+                        <h3>آخر النشاطات</h3>
+                        <a href="#" class="btn btn-outline">عرض الكل</a>
+                    </div>
+                    
+                    <div class="activity-list">
+                        <div class="activity-item success">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>مستخدم جديد مسجل</h4>
+                                <p>محمد أحمد قام بالتسجيل في المنصة</p>
+                                <span class="activity-time">قبل 5 دقائق</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item info">
+                            <div class="activity-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>فيديو جديد مرفوع</h4>
+                                <p>مدرب مجهول 1 رفع فيديو "مقدمة إلى React"</p>
+                                <span class="activity-time">قبل ساعة</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item warning">
+                            <div class="activity-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>تقييم منخفض</h4>
+                                <p>كورس "أساسيات البرمجة" حصل على تقييم 2.5/5</p>
+                                <span class="activity-time">قبل 3 ساعات</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item primary">
+                            <div class="activity-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>اشتراك جديد</h4>
+                                <p>مستخدم 1245 اشترك في كورس "تطوير الويب المتكامل"</p>
+                                <span class="activity-time">أمس، 14:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- قسم رفع الفيديوهات -->
+            <section class="dashboard-section" id="uploadVideoSection">
+                <div class="section-header">
+                    <h1>رفع فيديو جديد</h1>
+                    <p>أضف محتوى فيديو جديد إلى المنصة</p>
+                </div>
+                
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>اسحب وأفلت ملف الفيديو هنا</h3>
+                        <p>أو انقر لاختيار الملف</p>
+                        <p class="upload-info">يدعم: MP4, AVI, MOV | الحد الأقصى: 2GB</p>
+                        <input type="file" id="videoFileInput" accept="video/*" hidden>
+                        <button type="button" class="btn btn-primary" onclick="document.getElementById('videoFileInput').click()">
+                            <i class="fas fa-folder-open"></i> اختيار ملف
+                        </button>
+                    </div>
+                    
+                    <div class="upload-form">
+                        <form id="videoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="videoTitle">عنوان الفيديو *</label>
+                                    <input type="text" id="videoTitle" placeholder="أدخل عنوان الفيديو" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="videoCourse">الكورس التابع له *</label>
+                                    <select id="videoCourse" required>
+                                        <option value="">اختر كورس</option>
+                                        <option value="1">تطوير الويب المتكامل</option>
+                                        <option value="2">تطوير تطبيقات الموبايل</option>
+                                        <option value="3">علم البيانات مع Python</option>
+                                        <option value="4">أساسيات الأمن السيبراني</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="videoDuration">مدة الفيديو (دقائق) *</label>
+                                    <input type="number" id="videoDuration" placeholder="مثال: 25" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="videoOrder">ترتيب الفيديو في الكورس *</label>
+                                    <input type="number" id="videoOrder" placeholder="مثال: 5" min="1" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="videoDescription">وصف الفيديو</label>
+                                <textarea id="videoDescription" rows="4" placeholder="أدخل وصفاً تفصيلياً لمحتوى الفيديو..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="videoThumbnail">صورة مصغرة للفيديو</label>
+                                <div class="thumbnail-upload">
+                                    <input type="file" id="videoThumbnail" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-outline" onclick="document.getElementById('videoThumbnail').click()">
+                                        <i class="fas fa-image"></i> اختيار صورة
+                                    </button>
+                                    <span class="thumbnail-info">الحجم الموصى به: 1280x720 بكسل</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save"></i> حفظ ونشر الفيديو
+                                </button>
+                                <button type="button" class="btn btn-outline btn-lg">حفظ كمسودة</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- قسم إدارة الفيديوهات -->
+            <section class="dashboard-section" id="allVideosSection">
+                <div class="section-header">
+                    <h1>إدارة الفيديوهات</h1>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="بحث في الفيديوهات...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button class="btn btn-primary" data-section="videos" data-subsection="upload-video">
+                            <i class="fas fa-plus"></i> فيديو جديد
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-toolbar">
+                        <div class="table-filters">
+                            <select>
+                                <option>جميع الكورسات</option>
+                                <option>تطوير الويب</option>
+                                <option>تطبيقات الموبايل</option>
+                            </select>
+                            <select>
+                                <option>جميع الحالات</option>
+                                <option>منشور</option>
+                                <option>مسودة</option>
+                                <option>معلق</option>
+                            </select>
+                        </div>
+                        <div class="table-actions">
+                            <button class="btn btn-outline"><i class="fas fa-download"></i> تصدير</button>
+                            <button class="btn btn-outline"><i class="fas fa-filter"></i> تصفية</button>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="selectAll">
+                                </th>
+                                <th>الفيديو</th>
+                                <th>الكورس</th>
+                                <th>المدة</th>
+                                <th>المشاهدات</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="video-info">
+                                        <div class="video-thumb">
+                                            <i class="fas fa-play-circle"></i>
+                                        </div>
+                                        <div class="video-details">
+                                            <h4>مقدمة في HTML</h4>
+                                            <p>الحلقة 1 - كورس تطوير الويب</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>تطوير الويب المتكامل</td>
+                                <td>25:30</td>
+                                <td>1,245</td>
+                                <td><span class="status-badge published">منشور</span></td>
+                                <td>2023-10-10</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="تعديل"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="حذف"><i class="fas fa-trash"></i></button>
+                                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="إحصائيات"><i class="fas fa-chart-bar"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="video-info">
+                                        <div class="video-thumb">
+                                            <i class="fas fa-play-circle"></i>
+                                        </div>
+                                        <div class="video-details">
+                                            <h4>أنواع البيانات في JavaScript</h4>
+                                            <p>الحلقة 3 - كورس تطوير الويب</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>تطوير الويب المتكامل</td>
+                                <td>32:15</td>
+                                <td>982</td>
+                                <td><span class="status-badge published">منشور</span></td>
+                                <td>2023-10-08</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="تعديل"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="حذف"><i class="fas fa-trash"></i></button>
+                                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="إحصائيات"><i class="fas fa-chart-bar"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="video-info">
+                                        <div class="video-thumb">
+                                            <i class="fas fa-play-circle"></i>
+                                        </div>
+                                        <div class="video-details">
+                                            <h4>تصميم واجهات Flutter</h4>
+                                            <p>الحلقة 2 - كورس تطبيقات الموبايل</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>تطوير تطبيقات الموبايل</td>
+                                <td>45:20</td>
+                                <td>754</td>
+                                <td><span class="status-badge draft">مسودة</span></td>
+                                <td>2023-10-05</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="تعديل"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="حذف"><i class="fas fa-trash"></i></button>
+                                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="نشر"><i class="fas fa-paper-plane"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="video-info">
+                                        <div class="video-thumb">
+                                            <i class="fas fa-play-circle"></i>
+                                        </div>
+                                        <div class="video-details">
+                                            <h4>مقدمة في Pandas للتحليل</h4>
+                                            <p>الحلقة 1 - كورس علم البيانات</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>علم البيانات مع Python</td>
+                                <td>38:45</td>
+                                <td>623</td>
+                                <td><span class="status-badge pending">قيد المراجعة</span></td>
+                                <td>2023-10-03</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="تعديل"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" title="حذف"><i class="fas fa-trash"></i></button>
+                                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="قبول"><i class="fas fa-check"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="table-footer">
+                        <div class="table-info">
+                            عرض 1-4 من 156 فيديو
+                        </div>
+                        <div class="pagination">
+                            <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <button class="page-btn">4</button>
+                            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- قسم إدارة المستخدمين -->
+            <section class="dashboard-section" id="usersSection">
+                <div class="section-header">
+                    <h1>إدارة المستخدمين</h1>
+                    <p>إدارة حسابات جميع المستخدمين في المنصة</p>
+                </div>
+                
+                <div class="users-stats">
+                    <div class="user-stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>1,542</h3>
+                            <p>مستخدم نشط</p>
+                        </div>
+                    </div>
+                    <div class="user-stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>300</h3>
+                            <p>مستخدم غير نشط</p>
+                        </div>
+                    </div>
+                    <div class="user-stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>124</h3>
+                            <p>مستخدم جديد (هذا الشهر)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- محتوى قسم المستخدمين سيكون هنا -->
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>قسم إدارة المستخدمين</h3>
+                    <p>هنا يمكنك عرض وإدارة جميع مستخدمي المنصة</p>
+                    <button class="btn btn-primary">إضافة مستخدم جديد</button>
+                </div>
+            </section>
+            
+            <!-- قسم الإعدادات -->
+            <section class="dashboard-section" id="settingsSection">
+                <div class="section-header">
+                    <h1>إعدادات النظام</h1>
+                    <p>تخصيص إعدادات المنصة والتكوينات</p>
+                </div>
+                
+                <div class="settings-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="general">عام</button>
+                        <button class="tab-btn" data-tab="security">الأمان</button>
+                        <button class="tab-btn" data-tab="notifications">الإشعارات</button>
+                        <button class="tab-btn" data-tab="payment">الدفعات</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="generalTab">
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>اسم المنصة</label>
+                                    <input type="text" value="منصة الباشمهندس يوسف حسن">
+                                </div>
+                                <div class="form-group">
+                                    <label>وصف المنصة</label>
+                                    <textarea rows="3">منصة عربية رائدة في تقديم الكورسات التقنية عالية الجودة للمتعلمين العرب</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني للدعم</label>
+                                    <input type="email" value="support@youssef-platform.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>لغة المنصة الافتراضية</label>
+                                    <select>
+                                        <option>العربية</option>
+                                        <option>الإنجليزية</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>المنطقة الزمنية</label>
+                                    <select>
+                                        <option>Africa/Cairo (GMT+2)</option>
+                                        <option>Asia/Riyadh (GMT+3)</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div class="notifications-panel" id="notificationsPanel">
+        <div class="notifications-header">
+            <h3>الإشعارات</h3>
+            <button class="close-notifications">&times;</button>
+        </div>
+        <div class="notifications-list">
+            <div class="notification-item unread">
+                <div class="notification-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>مستخدم جديد مسجل</h4>
+                    <p>محمد أحمد قام بالتسجيل في المنصة</p>
+                    <span class="notification-time">قبل 5 دقائق</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <div class="notification-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>فيديو يحتاج مراجعة</h4>
+                    <p>مدرب مجهول 3 رفع فيديو جديد</p>
+                    <span class="notification-time">قبل ساعة</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-icon">
+                    <i class="fas fa-comment"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>تعليق جديد</h4>
+                    <p>مستخدم 452 علق على فيديو "مقدمة HTML"</p>
+                    <span class="notification-time">أمس</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
